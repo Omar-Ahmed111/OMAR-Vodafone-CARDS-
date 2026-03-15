@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="OMAR ALHELALY" />
+    <title>لوحة التحكم | عمر الهلالي</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    
+    <style>
+        * { font-family: 'Cairo', sans-serif; }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #e60000, #ff6b6b);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        
+        .light-mode {
+            --bg-primary: rgba(255, 255, 255, 0.95);
+            --text-primary: #1a1a1a;
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark-mode {
+            --bg-primary: rgba(20, 30, 40, 0.98);
+            --text-primary: #ffffff;
+            --card-shadow: 0 20px 40px rgba(230, 0, 0, 0.3);
+            background: linear-gradient(-45deg, #0a0f1e, #1a1f2e, #0f172a, #1e1a2a);
+            background-size: 400% 400%;
+        }
+        
+        .glass-card {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(230, 0, 0, 0.2);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px rgba(230, 0, 0, 0.4);
+        }
+        
+        .omar-signature {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #e60000, #b30000);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 9999;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .back-to-site {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #e60000, #b30000);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 9999;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+        
+        .live-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #e60000;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 9999;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- علامة لايف -->
+    <div class="live-badge">
+        <i class="fas fa-circle text-green-300 ml-1 animate-pulse"></i>
+        ADMIN LIVE
+    </div>
+
+    <!-- علامة عمر -->
+    <div class="omar-signature" data-aos="fade-left">
+        <i class="fas fa-crown ml-1 text-yellow-400"></i>
+        OMAR ALHELALY ADMIN
+    </div>
+    
+    <!-- رابط العودة -->
+    <a href="index.html" class="back-to-site" data-aos="fade-right">
+        <i class="fas fa-arrow-right ml-2"></i>
+        العودة للموقع
+    </a>
+    
+    <!-- زر تغيير الثيم -->
+    <button id="themeToggle" class="fixed top-5 left-5 bg-white/20 p-3 rounded-full hover:bg-white/30 transition z-50">
+        <span id="themeIcon" class="text-xl">☀️</span>
+    </button>
+
+    <div class="container mx-auto p-6">
+        <!-- رأس لوحة التحكم -->
+        <div class="glass-card p-8 mb-8 text-center" data-aos="fade-down">
+            <h1 class="text-4xl font-black mb-2 bg-gradient-to-r from-red-600 to-yellow-500 text-transparent bg-clip-text">
+                <i class="fas fa-crown text-yellow-500 ml-2 animate-pulse"></i>
+                لوحة تحكم عمر الهلالي
+            </h1>
+            <p class="opacity-70 text-lg">أهلاً بك يا عمر - تحديث فوري</p>
+        </div>
+
+        <!-- الإحصائيات -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="glass-card p-6 border-r-4 border-red-600" data-aos="fade-right" data-aos-delay="100">
+                <p class="opacity-50 text-sm">إجمالي الكروت</p>
+                <p class="text-4xl font-black text-red-600" id="totalCardsStat">0</p>
+            </div>
+            <div class="glass-card p-6 border-r-4 border-yellow-400" data-aos="fade-right" data-aos-delay="200">
+                <p class="opacity-50 text-sm">كروت مميزة</p>
+                <p class="text-4xl font-black text-yellow-600" id="adminCardsStat">0</p>
+            </div>
+            <div class="glass-card p-6 border-r-4 border-green-500" data-aos="fade-left" data-aos-delay="200">
+                <p class="opacity-50 text-sm">إجمالي التعليقات</p>
+                <p class="text-4xl font-black text-green-600" id="totalCommentsStat">0</p>
+            </div>
+            <div class="glass-card p-6 border-r-4 border-blue-500" data-aos="fade-left" data-aos-delay="100">
+                <p class="opacity-50 text-sm">التفاعلات</p>
+                <p class="text-4xl font-black text-blue-600" id="totalReactionsStat">0</p>
+            </div>
+        </div>
+
+        <!-- إضافة كارت -->
+        <div class="glass-card p-8 mb-8" data-aos="zoom-in">
+            <h2 class="text-2xl font-black mb-6 text-red-600">
+                <i class="fas fa-plus-circle ml-2 animate-bounce"></i>إضافة كارت جديد
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <input type="text" id="cardCode" placeholder="كود الشحن" 
+                       class="border-2 border-gray-200 rounded-xl px-4 py-3 bg-transparent">
+                <input type="number" id="cardUnits" placeholder="الوحدات" 
+                       class="border-2 border-gray-200 rounded-xl px-4 py-3 bg-transparent">
+            </div>
+            
+            <select id="cardType" class="border-2 border-gray-200 rounded-xl px-4 py-3 mb-4 w-full md:w-auto bg-transparent">
+                <option value="normal">🔴 كارت عادي</option>
+                <option value="admin">⭐ كارت مميز</option>
+            </select>
+            
+            <button onclick="addCard()" class="bg-gradient-to-r from-red-600 to-red-700 text-white px-8 py-3 rounded-xl font-bold hover:shadow-xl transition transform hover:scale-105">
+                <i class="fas fa-save ml-2"></i>حفظ الكارت
+            </button>
+        </div>
+
+        <!-- إعلانات -->
+        <div class="glass-card p-8 mb-8" data-aos="zoom-in" data-aos-delay="200">
+            <h2 class="text-2xl font-black mb-6 text-red-600">
+                <i class="fas fa-bullhorn ml-2 animate-pulse"></i>إعلان عاجل
+            </h2>
+            
+            <textarea id="announcementText" rows="3" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 mb-4 bg-transparent"
+                      placeholder="نص الإعلان"></textarea>
+            
+            <button onclick="publishAnnouncement()" class="bg-gradient-to-r from-yellow-500 to-yellow-600 text-white px-8 py-3 rounded-xl font-bold hover:shadow-xl transition transform hover:scale-105">
+                <i class="fas fa-paper-plane ml-2"></i>نشر الإعلان
+            </button>
+        </div>
+
+        <!-- قائمة الكروت -->
+        <div class="glass-card p-8" data-aos="fade-up">
+            <h2 class="text-2xl font-black mb-6 text-red-600">
+                <i class="fas fa-list ml-2"></i>الكروت الحالية
+            </h2>
+            
+            <div class="flex gap-2 mb-4">
+                <button onclick="loadCards('live_cards')" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition transform hover:scale-105">
+                    عادية
+                </button>
+                <button onclick="loadCards('admin_cards')" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition transform hover:scale-105">
+                    مميزة
+                </button>
+            </div>
+
+            <div id="cardsList" class="space-y-3">
+                <!-- الكروت تظهر هنا -->
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB6uH-AjpX-QEHUMm7u0aTvV28cpdHVxm4",
+            authDomain: "omar-142.firebaseapp.com",
+            databaseURL: "https://omar-142-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "omar-142",
+            storageBucket: "omar-142.firebasestorage.app",
+            messagingSenderId: "5683016756",
+            appId: "1:5683016756:web:a49bae5a9c622ad9f40661"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        let currentType = 'live_cards';
+
+        // تحديث الإحصائيات مع استماع فوري
+        function updateStats() {
+            db.ref('live_cards').once('value', snap => {
+                document.getElementById('totalCardsStat').textContent = snap.numChildren();
+            });
+            db.ref('admin_cards').once('value', snap => {
+                document.getElementById('adminCardsStat').textContent = snap.numChildren();
+            });
+            
+            db.ref('comments').once('value', snap => {
+                let total = 0;
+                snap.forEach(child => total += child.numChildren());
+                document.getElementById('totalCommentsStat').textContent = total;
+            });
+            
+            db.ref('reactions').once('value', snap => {
+                let total = 0;
+                snap.forEach(child => {
+                    total += (child.val().like || 0) + (child.val().dislike || 0);
+                });
+                document.getElementById('totalReactionsStat').textContent = total;
+            });
+        }
+
+        // استماع فوري للتغييرات
+        db.ref('live_cards').on('child_added', updateStats);
+        db.ref('live_cards').on('child_removed', updateStats);
+        db.ref('admin_cards').on('child_added', updateStats);
+        db.ref('admin_cards').on('child_removed', updateStats);
+        db.ref('comments').on('child_added', updateStats);
+        db.ref('reactions').on('child_changed', updateStats);
+
+        // إضافة كارت
+        window.addCard = function() {
+            const code = document.getElementById('cardCode').value;
+            const units = document.getElementById('cardUnits').value;
+            const type = document.getElementById('cardType').value;
+
+            if (!code || !units) {
+                alert('❌ أدخل الكود والوحدات');
+                return;
+            }
+
+            const cardData = {
+                code: code,
+                units: parseInt(units),
+                id: Date.now(),
+                addedBy: 'OMAR ALHELALY'
+            };
+
+            const ref = type === 'admin' ? 'admin_cards' : 'live_cards';
+            
+            db.ref(ref).push(cardData).then(() => {
+                alert('✅ تم الإضافة');
+                document.getElementById('cardCode').value = '';
+                document.getElementById('cardUnits').value = '';
+                loadCards(ref);
+            });
+        }
+
+        // نشر إعلان
+        window.publishAnnouncement = function() {
+            const text = document.getElementById('announcementText').value;
+            if (!text) {
+                alert('❌ اكتب الإعلان');
+                return;
+            }
+
+            db.ref('site_settings/announcement').set({
+                text: text,
+                timestamp: Date.now(),
+                publishedBy: 'OMAR ALHELALY'
+            }).then(() => {
+                alert('✅ تم النشر');
+                document.getElementById('announcementText').value = '';
+            });
+        }
+
+        // تحميل الكروت
+        window.loadCards = function(type) {
+            currentType = type;
+            db.ref(type).once('value', snap => {
+                const cards = [];
+                snap.forEach(child => cards.push({ key: child.key, ...child.val() }));
+                displayCards(cards.sort((a,b) => b.id - a.id));
+            });
+        }
+
+        // عرض الكروت
+        function displayCards(cards) {
+            const list = document.getElementById('cardsList');
+            if (cards.length === 0) {
+                list.innerHTML = '<p class="text-center opacity-50">لا توجد كروت</p>';
+                return;
+            }
+
+            list.innerHTML = cards.map((card, index) => `
+                <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-xl flex justify-between items-center border-r-4 border-red-600" data-aos="fade-right" data-aos-delay="${index * 50}">
+                    <div>
+                        <p class="font-mono font-bold text-red-600">${card.code}</p>
+                        <p class="text-sm">${card.units} وحدة</p>
+                        <p class="text-xs opacity-50">${new Date(card.id).toLocaleString('ar-EG')}</p>
+                    </div>
+                    <button onclick="deleteCard('${currentType}', '${card.key}')" 
+                            class="bg-red-100 text-red-600 px-4 py-2 rounded-lg hover:bg-red-200 transition transform hover:scale-110">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+            
+            AOS.refresh();
+        }
+
+        // حذف كارت
+        window.deleteCard = function(type, key) {
+            if (confirm('⚠️ حذف الكارت؟')) {
+                db.ref(`${type}/${key}`).remove().then(() => {
+                    alert('✅ تم الحذف');
+                    loadCards(type);
+                });
+            }
+        }
+
+        // نظام الثيم
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.remove('light-mode');
+            body.classList.add('dark-mode');
+            themeIcon.innerText = '🌙';
+        } else {
+            body.classList.add('light-mode');
+            body.classList.remove('dark-mode');
+            themeIcon.innerText = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.innerText = '🌙';
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+                themeIcon.innerText = '☀️';
+            }
+        });
+
+        // تحميل البيانات
+        updateStats();
+        loadCards('live_cards');
+    </script>
+</body>
+</html>
